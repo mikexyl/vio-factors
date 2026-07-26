@@ -6,6 +6,7 @@
 #include <Eigen/Core>
 #include <boost/serialization/base_object.hpp>
 #include <boost/serialization/vector.hpp>
+#include <boost/shared_ptr.hpp>
 #include <gtsam/base/Vector.h>
 #include <gtsam/linear/NoiseModel.h>
 #include <iostream>
@@ -107,7 +108,11 @@ public:
 
 public:
   GTSAM_MAKE_ALIGNED_OPERATOR_NEW
+#if GTSAM_VERSION_MAJOR <= 4 && GTSAM_VERSION_MINOR < 3
+  using shared_ptr = boost::shared_ptr<This>;
+#else
   using shared_ptr = std::shared_ptr<This>;
+#endif
 
   /* ---------------- Factory helpers ---------------- */
   static shared_ptr Create() { return shared_ptr(new This()); }
